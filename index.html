@@ -1,0 +1,3154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMK Negeri 1 Purbalingga - Implementasi Kurikulum Pembelajaran Mendalam</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-blue: #0A2463;
+            --secondary-red: #7D0A0A;
+            --accent-gold: #D4AF37;
+            --light-blue: #E6F0FF;
+            --white: #FFFFFF;
+            --text-dark: #333333;
+            --text-light: #F5F5F5;
+            --gradient: linear-gradient(135deg, var(--primary-blue), var(--secondary-red));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        body {
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-color: #f8f9fa;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: rgba(10, 36, 99, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            background-color: rgba(10, 36, 99, 0.98);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo i {
+            margin-right: 0.5rem;
+            color: var(--accent-gold);
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.8rem 1.2rem;
+            border-radius: 25px;
+            transition: all 0.3s;
+            display: block;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(212, 175, 55, 0.2);
+            color: var(--accent-gold);
+        }
+
+        .nav-links a.active {
+            background-color: var(--accent-gold);
+            color: var(--primary-blue);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            margin-top: 70px;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(10, 36, 99, 0.8), rgba(125, 10, 10, 0.8));
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            margin: 2.5rem 0;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            min-width: 150px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--accent-gold);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .quote {
+            margin-top: 2.5rem;
+            font-style: italic;
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent-gold);
+            background-color: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            border-radius: 0 10px 10px 0;
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .section:nth-child(even) {
+            background-color: var(--light-blue);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            font-size: 3rem;
+            color: var(--primary-blue);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: var(--gradient);
+            border-radius: 5px;
+        }
+
+        /* Success Metrics Section */
+        .metrics-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .metric-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .metric-icon {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+
+        /* Charts Section */
+        .charts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .chart-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .chart-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        /* Departments Section */
+        .departments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .department-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .department-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .department-header {
+            background: var(--gradient);
+            color: var(--white);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .department-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .department-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .department-content {
+            padding: 2rem;
+        }
+
+        .department-description {
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .department-features {
+            list-style: none;
+        }
+
+        .department-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+        }
+
+        .department-features li:last-child {
+            border-bottom: none;
+        }
+
+        .department-features i {
+            color: var(--accent-gold);
+            margin-right: 0.8rem;
+        }
+
+        /* Learning Tools Section */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .tool-card {
+            background: linear-gradient(145deg, var(--white), var(--light-blue));
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .tool-card:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-5px);
+        }
+
+        .tool-icon {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .tool-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .tool-status {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: var(--accent-gold);
+            color: var(--white);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Partners Section */
+        .partners-section {
+            background: linear-gradient(145deg, var(--white), var(--light-blue));
+            border-radius: 15px;
+            padding: 3rem;
+            margin-top: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .partners-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+            background: var(--white);
+            border-radius: 15px;
+            padding: 0.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .partners-tab {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .partners-tab.active {
+            background: var(--gradient);
+            color: var(--white);
+        }
+
+        .partners-content {
+            display: none;
+        }
+
+        .partners-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .partner-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .partner-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .partner-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient);
+        }
+
+        .partner-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .partner-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--light-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.5rem;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+        }
+
+        .partner-info h4 {
+            color: var(--primary-blue);
+            margin-bottom: 0.3rem;
+            font-size: 1.3rem;
+        }
+
+        .partner-field {
+            color: var(--secondary-red);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .partner-details {
+            margin-bottom: 1.5rem;
+        }
+
+        .partner-detail {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.8rem;
+        }
+
+        .partner-detail i {
+            color: var(--accent-gold);
+            margin-right: 0.8rem;
+            margin-top: 0.3rem;
+        }
+
+        .partner-detail-content {
+            flex: 1;
+        }
+
+        .partner-detail-label {
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 0.2rem;
+        }
+
+        .partner-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .partner-stat {
+            text-align: center;
+        }
+
+        .partner-stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-gold);
+        }
+
+        .partner-stat-label {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .institutional-partners {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .institutional-partner {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .institutional-partner:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .institutional-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--light-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--primary-blue);
+        }
+
+        .institutional-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .institutional-type {
+            color: var(--secondary-red);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .institutional-description {
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .institutional-link {
+            display: inline-block;
+            background: var(--gradient);
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .institutional-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Feedback Section */
+        .feedback-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+            background: var(--white);
+            border-radius: 15px;
+            padding: 0.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .feedback-tab {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .feedback-tab.active {
+            background: var(--gradient);
+            color: var(--white);
+        }
+
+        .feedback-content {
+            display: none;
+        }
+
+        .feedback-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .feedback-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .feedback-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feedback-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient);
+        }
+
+        .feedback-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .feedback-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 1rem;
+            border: 3px solid var(--light-blue);
+        }
+
+        .feedback-info h4 {
+            color: var(--primary-blue);
+            margin-bottom: 0.3rem;
+        }
+
+        .feedback-role {
+            color: var(--secondary-red);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .feedback-rating {
+            display: flex;
+            margin-bottom: 1rem;
+        }
+
+        .star {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            margin-right: 0.2rem;
+        }
+
+        .feedback-text {
+            font-style: italic;
+            line-height: 1.8;
+            color: var(--text-dark);
+        }
+
+        .feedback-date {
+            text-align: right;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .feedback-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feedback-stat-card {
+            background: linear-gradient(145deg, var(--white), var(--light-blue));
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .feedback-stat-value {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .feedback-stat-label {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        /* Gallery Section */
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--white);
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--gradient);
+            color: var(--white);
+            border-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s;
+            background: var(--white);
+            position: relative;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+
+        .gallery-content {
+            padding: 2rem;
+        }
+
+        .gallery-content h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .gallery-content p {
+            color: var(--text-dark);
+        }
+
+        .gallery-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gradient);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 4rem 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--accent-gold);
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+            position: relative;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent-gold);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+            transform: translateX(5px);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            transition: all 0.3s;
+            font-size: 1.3rem;
+        }
+
+        .social-icon:hover {
+            background: var(--accent-gold);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 3rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .feedback-tabs {
+                flex-direction: column;
+            }
+            
+            .feedback-tab {
+                max-width: 100%;
+            }
+            
+            .partners-tabs {
+                flex-direction: column;
+            }
+            
+            .partners-tab {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-stats {
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+            }
+            
+            .departments-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tools-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .feedback-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .partners-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .institutional-partners {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid var(--light-blue);
+            border-top-color: var(--primary-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Scroll to Top Button */
+        .scroll-top {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 998;
+        }
+
+        .scroll-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <h3>Memuat Konten...</h3>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                SMKN 1 Purbalingga
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Beranda</a></li>
+                <li><a href="#metrics" class="nav-link">Keberhasilan</a></li>
+                <li><a href="#departments" class="nav-link">Jurusan</a></li>
+                <li><a href="#tools" class="nav-link">Perangkat</a></li>
+                <li><a href="#partners" class="nav-link">Mitra</a></li>
+                <li><a href="#feedback" class="nav-link">Umpan Balik</a></li>
+                <li><a href="#gallery" class="nav-link">Galeri</a></li>
+                <li><a href="#contact" class="nav-link">Kontak</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <video class="hero-video" autoplay="" muted="" loop="">
+            <source src="https://example.com/hero-video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Membentuk Generasi Unggul melalui Pembelajaran Berkesadaran, Bermakna, dan Menggembirakan</h1>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="87">0</span>
+                    <span class="stat-label">Guru Terlatih</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="7">0</span>
+                    <span class="stat-label">Jurusan</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="8">0</span>
+                    <span class="stat-label">Profil Lulusan</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="9">0</span>
+                    <span class="stat-label">Program Aktif</span>
+                </div>
+            </div>
+            
+            <div class="quote">
+                "Kami mengintegrasikan teknologi, proyek nyata, dan karakter untuk mencetak lulusan siap era industri 5.0"
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Metrics Section -->
+    <section id="metrics" class="section">
+        <div class="container">
+            <h2 class="section-title">Grafik Keberhasilan Implementasi</h2>
+            
+            <div class="metrics-container">
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="metric-value">87</div>
+                    <div class="metric-label">Guru Mendapatkan Diklat</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="metric-value">100%</div>
+                    <div class="metric-label">Perangkat Pembelajaran Format Baru</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="metric-value">95%</div>
+                    <div class="metric-label">Partisipasi Siswa dalam Proyek</div>
+                </div>
+            </div>
+            
+            <div class="charts-container">
+                <div class="chart-card">
+                    <h3>Progress Pelatihan Guru</h3>
+                    <div class="chart-container">
+                        <canvas id="teacherTrainingChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <h3>Implementasi Perangkat Pembelajaran</h3>
+                    <div class="chart-container">
+                        <canvas id="learningToolsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Departments Section -->
+    <section id="departments" class="section">
+        <div class="container">
+            <h2 class="section-title">Jurusan di SMKN 1 Purbalingga</h2>
+            
+            <div class="departments-grid">
+                <div class="department-card">
+                    <div class="department-header">
+                        <div class="department-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <div class="department-name">TJKT</div>
+                        <div>Teknik Jaringan Komputer dan Telekomunikasi</div>
+                    </div>
+                    <div class="department-content">
+                        <p class="department-description">
+                            Membekali siswa dengan keahlian dalam instalasi jaringan, administrasi server, dan teknologi telekomunikasi.
+                        </p>
+                        <ul class="department-features">
+                            <li><i class="fas fa-check"></i> Lab Jaringan Lengkap</li>
+                            <li><i class="fas fa-check"></i> Sertifikasi Kompetensi</li>
+                            <li><i class="fas fa-check"></i> Kerjasama Industri</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="department-card">
+                    <div class="department-header">
+                        <div class="department-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="department-name">PPLG</div>
+                        <div>Pengembangan Perangkat Lunak dan Gim</div>
+                    </div>
+                    <div class="department-content">
+                        <p class="department-description">
+                            Fokus pada pengembangan aplikasi web, mobile, dan game dengan teknologi terkini.
+                        </p>
+                        <ul class="department-features">
+                            <li><i class="fas fa-check"></i> Lab Programming Modern</li>
+                            <li><i class="fas fa-check"></i> Project Based Learning</li>
+                            <li><i class="fas fa-check"></i> Startup Incubation</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="department-card">
+                    <div class="department-header">
+                        <div class="department-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="department-name">OTKP</div>
+                        <div>Otomatisasi dan Tata Kelola Perkantoran</div>
+                    </div>
+                    <div class="department-content">
+                        <p class="department-description">
+                            Mempersiapkan siswa menjadi profesional di bidang administrasi perkantoran dan manajemen.
+                        </p>
+                        <ul class="department-features">
+                            <li><i class="fas fa-check"></i> Digital Office Lab</li>
+                            <li><i class="fas fa-check"></i> Simulasi Perusahaan</li>
+                            <li><i class="fas fa-check"></i> Magang Industri</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="department-card">
+                    <div class="department-header">
+                        <div class="department-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <div class="department-name">Akuntansi</div>
+                        <div>Akuntansi dan Keuangan Lembaga</div>
+                    </div>
+                    <div class="department-content">
+                        <p class="department-description">
+                            Membekali siswa dengan keahlian akuntansi, perpajakan, dan manajemen keuangan.
+                        </p>
+                        <ul class="department-features">
+                            <li><i class="fas fa-check"></i> Lab Akuntansi Digital</li>
+                            <li><i class="fas fa-check"></i> Sertifikasi Brevet</li>
+                            <li><i class="fas fa-check"></i> Praktek Perbankan</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="department-card">
+                    <div class="department-header">
+                        <div class="department-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="department-name">Pemasaran</div>
+                        <div>Bisnis Daring dan Pemasaran</div>
+                    </div>
+                    <div class="department-content">
+                        <p class="department-description">
+                            Fokus pada digital marketing, e-commerce, dan strategi pemasaran modern.
+                        </p>
+                        <ul class="department-features">
+                            <li><i class="fas fa-check"></i> Digital Marketing Lab</li>
+                            <li><i class="fas fa-check"></i> Online Shop Simulation</li>
+                            <li><i class="fas fa-check"></i> Brand Development</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="department-card">
+                    <div class="department-header">
+                        <div class="department-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="department-name">Kuliner</div>
+                        <div>Tata Boga dan Jasa Boga</div>
+                    </div>
+                    <div class="department-content">
+                        <p class="department-description">
+                            Membekali siswa dengan keahlian memasak, manajemen dapur, dan wirausaha kuliner.
+                        </p>
+                        <ul class="department-features">
+                            <li><i class="fas fa-check"></i> Kitchen Modern</li>
+                            <li><i class="fas fa-check"></i> Restaurant Simulation</li>
+                            <li><i class="fas fa-check"></i> Food Entrepreneurship</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="department-card">
+                    <div class="department-header">
+                        <div class="department-icon">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <div class="department-name">Kecantikan</div>
+                        <div>Kecantikan dan Spa</div>
+                    </div>
+                    <div class="department-content">
+                        <p class="department-description">
+                            Fokus pada perawatan kecantikan, terapi spa, dan manajemen bisnis kecantikan.
+                        </p>
+                        <ul class="department-features">
+                            <li><i class="fas fa-check"></i> Beauty Clinic</li>
+                            <li><i class="fas fa-check"></i> Spa Facilities</li>
+                            <li><i class="fas fa-check"></i> Salon Management</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Tools Section -->
+    <section id="tools" class="section">
+        <div class="container">
+            <h2 class="section-title">Perangkat Pembelajaran Mendalam</h2>
+            
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="tool-name">RPM</div>
+                    <div>Rencana Pelaksanaan Pembelajaran</div>
+                    <span class="tool-status">Aktif</span>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="tool-name">Kaldik</div>
+                    <div>Kalender Akademik</div>
+                    <span class="tool-status">Aktif</span>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="tool-name">Jadwal</div>
+                    <div>Jadwal Pelajaran Terintegrasi</div>
+                    <span class="tool-status">Aktif</span>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <div class="tool-name">E-Learning</div>
+                    <div>Platform Pembelajaran Digital</div>
+                    <span class="tool-status">Aktif</span>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-journal-whills"></i>
+                    </div>
+                    <div class="tool-name">Jurnal</div>
+                    <div>Jurnal Reflektif Siswa</div>
+                    <span class="tool-status">Aktif</span>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div class="tool-name">CP</div>
+                    <div>Capaian Pembelajaran</div>
+                    <span class="tool-status">Aktif</span>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-sitemap"></i>
+                    </div>
+                    <div class="tool-name">ATP</div>
+                    <div>Alur Tujuan Pembelajaran</div>
+                    <span class="tool-status">Aktif</span>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="tool-name">Modul Ajar</div>
+                    <div>Modul Pembelajaran Interaktif</div>
+                    <span class="tool-status">Aktif</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section id="partners" class="section">
+        <div class="container">
+            <h2 class="section-title">Mitra Industri & Institusi</h2>
+            
+            <div class="partners-section">
+                <div class="partners-tabs">
+                    <button class="partners-tab active" data-tab="industri">Industri</button>
+                    <button class="partners-tab" data-tab="institusi">Institusi Pendidikan</button>
+                    <button class="partners-tab" data-tab="pemerintah">Pemerintah</button>
+                </div>
+                
+                <div class="partners-content active" id="industri">
+                    <div class="partners-grid">
+                        <div class="partner-card">
+                            <div class="partner-header">
+                                <div class="partner-icon">
+                                    <i class="fas fa-industry"></i>
+                                </div>
+                                <div class="partner-info">
+                                    <h4>PT CosmoProf Indokarya</h4>
+                                    <div class="partner-field">Industri bulu mata palsu</div>
+                                </div>
+                            </div>
+                            <div class="partner-details">
+                                <div class="partner-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div class="partner-detail-content">
+                                        <div class="partner-detail-label">Lokasi</div>
+                                        <div>Purbalingga</div>
+                                    </div>
+                                </div>
+                                <div class="partner-detail">
+                                    <i class="fas fa-link"></i>
+                                    <div class="partner-detail-content">
+                                        <div class="partner-detail-label">Website</div>
+                                        <div>kepenak-ngodene.purbalinggakab.go.id</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="partner-stats">
+                                <div class="partner-stat">
+                                    <div class="partner-stat-value">908</div>
+                                    <div class="partner-stat-label">Karyawan</div>
+                                </div>
+                                <div class="partner-stat">
+                                    <div class="partner-stat-value">5</div>
+                                    <div class="partner-stat-label">Tahun Kerjasama</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="partner-card">
+                            <div class="partner-header">
+                                <div class="partner-icon">
+                                    <i class="fas fa-tshirt"></i>
+                                </div>
+                                <div class="partner-info">
+                                    <h4>PT Serasi Gaya Busana</h4>
+                                    <div class="partner-field">Industri pakaian jadi (garment)</div>
+                                </div>
+                            </div>
+                            <div class="partner-details">
+                                <div class="partner-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div class="partner-detail-content">
+                                        <div class="partner-detail-label">Lokasi</div>
+                                        <div>Purbalingga</div>
+                                    </div>
+                                </div>
+                                <div class="partner-detail">
+                                    <i class="fas fa-link"></i>
+                                    <div class="partner-detail-content">
+                                        <div class="partner-detail-label">Website</div>
+                                        <div>kepenak-ngodene.purbalinggakab.go.id</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="partner-stats">
+                                <div class="partner-stat">
+                                    <div class="partner-stat-value">800</div>
+                                    <div class="partner-stat-label">Karyawan</div>
+                                </div>
+                                <div class="partner-stat">
+                                    <div class="partner-stat-value">4</div>
+                                    <div class="partner-stat-label">Tahun Kerjasama</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="partner-card">
+                            <div class="partner-header">
+                                <div class="partner-icon">
+                                    <i class="fas fa-cut"></i>
+                                </div>
+                                <div class="partner-info">
+                                    <h4>PT Yuro Mustika</h4>
+                                    <div class="partner-field">Industri rambut palsu & mannequin</div>
+                                </div>
+                            </div>
+                            <div class="partner-details">
+                                <div class="partner-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div class="partner-detail-content">
+                                        <div class="partner-detail-label">Lokasi</div>
+                                        <div>Purbalingga</div>
+                                    </div>
+                                </div>
+                                <div class="partner-detail">
+                                    <i class="fas fa-link"></i>
+                                    <div class="partner-detail-content">
+                                        <div class="partner-detail-label">Website</div>
+                                        <div>kepenak-ngodene.purbalinggakab.go.id</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="partner-stats">
+                                <div class="partner-stat">
+                                    <div class="partner-stat-value">799</div>
+                                    <div class="partner-stat-label">Karyawan</div>
+                                </div>
+                                <div class="partner-stat">
+                                    <div class="partner-stat-value">3</div>
+                                    <div class="partner-stat-label">Tahun Kerjasama</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="partner-card">
+                            <div class="partner-header">
+                                <div class="partner-icon">
+                                    <i class="fas fa-wine-bottle"></i>
+                                </div>
+                                <div class="partner-info">
+                                    <h4>PT Abhimata Emas Juara (AEJ)</h4>
+                                    <div class="partner-field">Produksi botol plastik</div>
+                                </div>
+                            </div>
+                            <div class="partner-details">
+                                <div class="partner-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div class="partner-detail-content">
+                                        <div class="partner-detail-label">Lokasi</div>
+                                        <div>Purbalingga</div>
+                                    </div>
+                                </div>
+                                <div class="partner-detail">
+                                    <i class="fas fa-link"></i>
+                                    <div class="partner-detail-content">
+                                        <div class="partner-detail-label">Website</div>
+                                        <div>kepenak-ngodene.purbalinggakab.go.id</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="partner-stats">
+                                <div class="partner-stat">
+                                    <div class="partner-stat-value">70</div>
+                                    <div class="partner-stat-label">Karyawan</div>
+                                </div>
+                                <div class="partner-stat">
+                                    <div class="partner-stat-value">2</div>
+                                    <div class="partner-stat-label">Tahun Kerjasama</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="partner-card">
+                            <div class="partner-header">
+                                <div class="partner-icon">
+                                    <i class="fas fa-warehouse"></i>
+                                </div>
+                                <div class="partner-info">
+                                    <h4>PT Karyabhakti Manunggal</h4>
+                                    <div class="partner-field">Manufaktur & gudang</div>
+                                </div>
+                            </div>
+                            <div class="partner-details">
+                                <div class="partner-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div class="partner-detail-content">
+                                        <div class="partner-detail-label">Lokasi</div>
+                                        <div>Kalimanah, Purbalingga</div>
+                                    </div>
+                                </div>
+                                <div class="partner-detail">
+                                    <i class="fas fa-link"></i>
+                                    <div class="partner-detail-content">
+                                        <div class="partner-detail-label">Website</div>
+                                        <div>kepenak-ngodene.purbalinggakab.go.id</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="partner-stats">
+                                <div class="partner-stat">
+                                    <div class="partner-stat-value">650</div>
+                                    <div class="partner-stat-label">Karyawan</div>
+                                </div>
+                                <div class="partner-stat">
+                                    <div class="partner-stat-value">6</div>
+                                    <div class="partner-stat-label">Tahun Kerjasama</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="partner-card">
+                            <div class="partner-header">
+                                <div class="partner-icon">
+                                    <i class="fas fa-pills"></i>
+                                </div>
+                                <div class="partner-info">
+                                    <h4>PT Herbatech Innopharma Industry</h4>
+                                    <div class="partner-field">Industri farmasi / produk kesehatan</div>
+                                </div>
+                            </div>
+                            <div class="partner-details">
+                                <div class="partner-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div class="partner-detail-content">
+                                        <div class="partner-detail-label">Lokasi</div>
+                                        <div>Desa Toyareka, Kemangkon, Purbalingga</div>
+                                    </div>
+                                </div>
+                                <div class="partner-detail">
+                                    <i class="fas fa-link"></i>
+                                    <div class="partner-detail-content">
+                                        <div class="partner-detail-label">Website</div>
+                                        <div>kepenak-ngodene.purbalinggakab.go.id</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="partner-stats">
+                                <div class="partner-stat">
+                                    <div class="partner-stat-value">93</div>
+                                    <div class="partner-stat-label">Karyawan</div>
+                                </div>
+                                <div class="partner-stat">
+                                    <div class="partner-stat-value">1</div>
+                                    <div class="partner-stat-label">Tahun Kerjasama</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="partner-card">
+                            <div class="partner-header">
+                                <div class="partner-icon">
+                                    <i class="fas fa-tree"></i>
+                                </div>
+                                <div class="partner-info">
+                                    <h4>CV SN Jaya Prima</h4>
+                                    <div class="partner-field">Pengolahan kayu</div>
+                                </div>
+                            </div>
+                            <div class="partner-details">
+                                <div class="partner-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div class="partner-detail-content">
+                                        <div class="partner-detail-label">Lokasi</div>
+                                        <div>Jetis, Kemangkon</div>
+                                    </div>
+                                </div>
+                                <div class="partner-detail">
+                                    <i class="fas fa-link"></i>
+                                    <div class="partner-detail-content">
+                                        <div class="partner-detail-label">Website</div>
+                                        <div>kepenak-ngodene.purbalinggakab.go.id</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="partner-stats">
+                                <div class="partner-stat">
+                                    <div class="partner-stat-value">229</div>
+                                    <div class="partner-stat-label">Karyawan</div>
+                                </div>
+                                <div class="partner-stat">
+                                    <div class="partner-stat-value">3</div>
+                                    <div class="partner-stat-label">Tahun Kerjasama</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="partner-card">
+                            <div class="partner-header">
+                                <div class="partner-icon">
+                                    <i class="fas fa-industry"></i>
+                                </div>
+                                <div class="partner-info">
+                                    <h4>PT Boyang Industrial</h4>
+                                    <div class="partner-field">Manufaktur</div>
+                                </div>
+                            </div>
+                            <div class="partner-details">
+                                <div class="partner-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div class="partner-detail-content">
+                                        <div class="partner-detail-label">Lokasi</div>
+                                        <div>Purbalingga</div>
+                                    </div>
+                                </div>
+                                <div class="partner-detail">
+                                    <i class="fas fa-link"></i>
+                                    <div class="partner-detail-content">
+                                        <div class="partner-detail-label">Website</div>
+                                        <div>-</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="partner-stats">
+                                <div class="partner-stat">
+                                    <div class="partner-stat-value">-</div>
+                                    <div class="partner-stat-label">Karyawan</div>
+                                </div>
+                                <div class="partner-stat">
+                                    <div class="partner-stat-value">2</div>
+                                    <div class="partner-stat-label">Tahun Kerjasama</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="partner-card">
+                            <div class="partner-header">
+                                <div class="partner-icon">
+                                    <i class="fas fa-network-wired"></i>
+                                </div>
+                                <div class="partner-info">
+                                    <h4>Telkom Indonesia</h4>
+                                    <div class="partner-field">Telekomunikasi</div>
+                                </div>
+                            </div>
+                            <div class="partner-details">
+                                <div class="partner-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div class="partner-detail-content">
+                                        <div class="partner-detail-label">Lokasi</div>
+                                        <div>Purbalingga</div>
+                                    </div>
+                                </div>
+                                <div class="partner-detail">
+                                    <i class="fas fa-link"></i>
+                                    <div class="partner-detail-content">
+                                        <div class="partner-detail-label">Website</div>
+                                        <div>telkom.co.id</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="partner-stats">
+                                <div class="partner-stat">
+                                    <div class="partner-stat-value">-</div>
+                                    <div class="partner-stat-label">Karyawan</div>
+                                </div>
+                                <div class="partner-stat">
+                                    <div class="partner-stat-value">7</div>
+                                    <div class="partner-stat-label">Tahun Kerjasama</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="partners-content" id="institusi">
+                    <div class="institutional-partners">
+                        <div class="institutional-partner">
+                            <div class="institutional-icon">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <div class="institutional-name">Universitas Muhammadiyah Purwokerto (UMP)</div>
+                            <div class="institutional-type">Perguruan Tinggi</div>
+                            <div class="institutional-description">
+                                Kerjasama dalam penelitian, pengembangan kurikulum, dan program transfer kredit untuk lulusan SMK.
+                            </div>
+                            <a href="https://ump.ac.id" class="institutional-link" target="_blank">Kunjungi Website</a>
+                        </div>
+                        
+                        <div class="institutional-partner">
+                            <div class="institutional-icon">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <div class="institutional-name">Universitas Sebelas Maret (UNS)</div>
+                            <div class="institutional-type">Perguruan Tinggi</div>
+                            <div class="institutional-description">
+                                Kolaborasi dalam program magang, penelitian bersama, dan pengembangan sumber daya manusia.
+                            </div>
+                            <a href="https://uns.ac.id" class="institutional-link" target="_blank">Kunjungi Website</a>
+                        </div>
+                        
+                        <div class="institutional-partner">
+                            <div class="institutional-icon">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <div class="institutional-name">Universitas Gadjah Mada (UGM)</div>
+                            <div class="institutional-type">Perguruan Tinggi</div>
+                            <div class="institutional-description">
+                                Kerjasama dalam program pengembangan kompetensi guru dan penelitian applied untuk industri kreatif.
+                            </div>
+                            <a href="https://ugm.ac.id" class="institutional-link" target="_blank">Kunjungi Website</a>
+                        </div>
+                        
+                        <div class="institutional-partner">
+                            <div class="institutional-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="institutional-name">Universitas Sari Mulia (Unsied)</div>
+                            <div class="institutional-type">Perguruan Tinggi</div>
+                            <div class="institutional-description">
+                                Kerjasama dalam program dual education, pengembangan kurikulum berbasis kompetensi, dan sertifikasi.
+                            </div>
+                            <a href="https://unsied.ac.id" class="institutional-link" target="_blank">Kunjungi Website</a>
+                        </div>
+                        
+                        <div class="institutional-partner">
+                            <div class="institutional-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div class="institutional-name">Satuan Pendidikan (Satwapres)</div>
+                            <div class="institutional-type">Institusi Pendidikan</div>
+                            <div class="institutional-description">
+                                Kerjasama dalam pengembangan standar pendidikan vokasi dan program sertifikasi guru.
+                            </div>
+                            <a href="#" class="institutional-link" target="_blank">Kunjungi Website</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="partners-content" id="pemerintah">
+                    <div class="institutional-partners">
+                        <div class="institutional-partner">
+                            <div class="institutional-icon">
+                                <i class="fas fa-school"></i>
+                            </div>
+                            <div class="institutional-name">Dinas Pendidikan</div>
+                            <div class="institutional-type">OPD Kabupaten Purbalingga</div>
+                            <div class="institutional-description">
+                                Pembinaan dan pengembangan pendidikan vokasi di Kabupaten Purbalingga.
+                            </div>
+                            <a href="https://kepenak-ngodene.purbalinggakab.go.id" class="institutional-link" target="_blank">Kunjungi Website</a>
+                        </div>
+                        
+                        <div class="institutional-partner">
+                            <div class="institutional-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <div class="institutional-name">Dinas Kesehatan</div>
+                            <div class="institutional-type">OPD Kabupaten Purbalingga</div>
+                            <div class="institutional-description">
+                                Kerjasama dalam program kesehatan sekolah dan pengembangan kurikulum kesehatan.
+                            </div>
+                            <a href="https://kepenak-ngodene.purbalinggakab.go.id" class="institutional-link" target="_blank">Kunjungi Website</a>
+                        </div>
+                        
+                        <div class="institutional-partner">
+                            <div class="institutional-icon">
+                                <i class="fas fa-laptop"></i>
+                            </div>
+                            <div class="institutional-name">Dinas Komunikasi dan Informatika</div>
+                            <div class="institutional-type">OPD Kabupaten Purbalingga</div>
+                            <div class="institutional-description">
+                                Dukungan pengembangan teknologi informasi dan komunikasi dalam pembelajaran.
+                            </div>
+                            <a href="https://kepenak-ngodene.purbalinggakab.go.id" class="institutional-link" target="_blank">Kunjungi Website</a>
+                        </div>
+                        
+                        <div class="institutional-partner">
+                            <div class="institutional-icon">
+                                <i class="fas fa-road"></i>
+                            </div>
+                            <div class="institutional-name">Dinas Pekerjaan Umum dan Penataan Ruang</div>
+                            <div class="institutional-type">OPD Kabupaten Purbalingga</div>
+                            <div class="institutional-description">
+                                Kerjasama dalam pengembangan infrastruktur dan sarana prasarana pendidikan.
+                            </div>
+                            <a href="https://kepenak-ngodene.purbalinggakab.go.id" class="institutional-link" target="_blank">Kunjungi Website</a>
+                        </div>
+                        
+                        <div class="institutional-partner">
+                            <div class="institutional-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="institutional-name">Dinas Kependudukan dan Pencatatan Sipil</div>
+                            <div class="institutional-type">OPD Kabupaten Purbalingga</div>
+                            <div class="institutional-description">
+                                Dukungan administrasi kependudukan untuk keperluan sekolah dan siswa.
+                            </div>
+                            <a href="https://kepenak-ngodene.purbalinggakab.go.id" class="institutional-link" target="_blank">Kunjungi Website</a>
+                        </div>
+                        
+                        <div class="institutional-partner">
+                            <div class="institutional-icon">
+                                <i class="fas fa-bus"></i>
+                            </div>
+                            <div class="institutional-name">Dinas Perhubungan</div>
+                            <div class="institutional-type">OPD Kabupaten Purbalingga</div>
+                            <div class="institutional-description">
+                                Dukungan transportasi dan mobilitas untuk kegiatan pendidikan dan kunjungan industri.
+                            </div>
+                            <a href="https://kepenak-ngodene.purbalinggakab.go.id" class="institutional-link" target="_blank">Kunjungi Website</a>
+                        </div>
+                        
+                        <div class="institutional-partner">
+                            <div class="institutional-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div class="institutional-name">Dinas Penanaman Modal dan Pelayanan Terpadu</div>
+                            <div class="institutional-type">OPD Kabupaten Purbalingga</div>
+                            <div class="institutional-description">
+                                Fasilitasi perizinan dan dukungan investasi untuk pengembangan sekolah.
+                            </div>
+                            <a href="https://dpmptsp.purbalinggakab.go.id" class="institutional-link" target="_blank">Kunjungi Website</a>
+                        </div>
+                        
+                        <div class="institutional-partner">
+                            <div class="institutional-icon">
+                                <i class="fas fa-shopping-basket"></i>
+                            </div>
+                            <div class="institutional-name">Dinas Perindustrian dan Perdagangan</div>
+                            <div class="institutional-type">OPD Kabupaten Purbalingga</div>
+                            <div class="institutional-description">
+                                Pembinaan dan pengembangan link and match antara sekolah dan industri.
+                            </div>
+                            <a href="https://kepenak-ngodene.purbalinggakab.go.id" class="institutional-link" target="_blank">Kunjungi Website</a>
+                        </div>
+                        
+                        <div class="institutional-partner">
+                            <div class="institutional-icon">
+                                <i class="fas fa-running"></i>
+                            </div>
+                            <div class="institutional-name">Dinas Pemuda, Olahraga dan Pariwisata</div>
+                            <div class="institutional-type">OPD Kabupaten Purbalingga</div>
+                            <div class="institutional-description">
+                                Dukungan pengembangan ekstrakurikuler dan kegiatan olahraga siswa.
+                            </div>
+                            <a href="https://kepenak-ngodene.purbalinggakab.go.id" class="institutional-link" target="_blank">Kunjungi Website</a>
+                        </div>
+                        
+                        <div class="institutional-partner">
+                            <div class="institutional-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="institutional-name">Badan Kepegawaian Pendidikan dan Pelatihan</div>
+                            <div class="institutional-type">OPD Kabupaten Purbalingga</div>
+                            <div class="institutional-description">
+                                Pengembangan kompetensi guru dan tenaga kependidikan.
+                            </div>
+                            <a href="https://kepenak-ngodene.purbalinggakab.go.id" class="institutional-link" target="_blank">Kunjungi Website</a>
+                        </div>
+                        
+                        <div class="institutional-partner">
+                            <div class="institutional-icon">
+                                <i class="fas fa-mosque"></i>
+                            </div>
+                            <div class="institutional-name">Kemenag Kabupaten Purbalingga</div>
+                            <div class="institutional-type">Instansi Vertikal</div>
+                            <div class="institutional-description">
+                                Pembinaan pendidikan agama dan karakter siswa.
+                            </div>
+                            <a href="https://dpmptsp.purbalinggakab.go.id" class="institutional-link" target="_blank">Kunjungi Website</a>
+                        </div>
+                        
+                        <div class="institutional-partner">
+                            <div class="institutional-icon">
+                                <i class="fas fa-map"></i>
+                            </div>
+                            <div class="institutional-name">BPN Kabupaten Purbalingga</div>
+                            <div class="institutional-type">Instansi Vertikal</div>
+                            <div class="institutional-description">
+                                Pelayanan administrasi pertanahan untuk keperluan sekolah.
+                            </div>
+                            <a href="https://dpmptsp.purbalinggakab.go.id" class="institutional-link" target="_blank">Kunjungi Website</a>
+                        </div>
+                        
+                        <div class="institutional-partner">
+                            <div class="institutional-icon">
+                                <i class="fas fa-percentage"></i>
+                            </div>
+                            <div class="institutional-name">Kantor Pajak Pratama</div>
+                            <div class="institutional-type">Instansi Vertikal</div>
+                            <div class="institutional-description">
+                                Edukasi perpajakan dan administrasi fiskal untuk sekolah.
+                            </div>
+                            <a href="https://dpmptsp.purbalinggakab.go.id" class="institutional-link" target="_blank">Kunjungi Website</a>
+                        </div>
+                        
+                        <div class="institutional-partner">
+                            <div class="institutional-icon">
+                                <i class="fas fa-capsules"></i>
+                            </div>
+                            <div class="institutional-name">Loka POM Banyumas</div>
+                            <div class="institutional-type">Instansi Vertikal</div>
+                            <div class="institutional-description">
+                                Pengawasan obat dan makanan untuk kesehatan siswa.
+                            </div>
+                            <a href="https://dpmptsp.purbalinggakab.go.id" class="institutional-link" target="_blank">Kunjungi Website</a>
+                        </div>
+                        
+                        <div class="institutional-partner">
+                            <div class="institutional-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <div class="institutional-name">BPJS Kesehatan & Ketenagakerjaan</div>
+                            <div class="institutional-type">Instansi Vertikal</div>
+                            <div class="institutional-description">
+                                Perlindungan kesehatan dan jaminan sosial untuk siswa dan guru.
+                            </div>
+                            <a href="https://dpmptsp.purbalinggakab.go.id" class="institutional-link" target="_blank">Kunjungi Website</a>
+                        </div>
+                        
+                        <div class="institutional-partner">
+                            <div class="institutional-icon">
+                                <i class="fas fa-tint"></i>
+                            </div>
+                            <div class="institutional-name">PDAM Kabupaten Purbalingga</div>
+                            <div class="institutional-type">Instansi Vertikal</div>
+                            <div class="institutional-description">
+                                Penyediaan air bersih untuk kebutuhan sekolah.
+                            </div>
+                            <a href="https://dpmptsp.purbalinggakab.go.id" class="institutional-link" target="_blank">Kunjungi Website</a>
+                        </div>
+                        
+                        <div class="institutional-partner">
+                            <div class="institutional-icon">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <div class="institutional-name">Perbankan Daerah (BPD Jateng)</div>
+                            <div class="institutional-type">Instansi Vertikal</div>
+                            <div class="institutional-description">
+                                Layanan perbankan dan edukasi keuangan untuk sekolah.
+                            </div>
+                            <a href="https://mpp.purbalinggakab.go.id" class="institutional-link" target="_blank">Kunjungi Website</a>
+                        </div>
+                        
+                        <div class="institutional-partner">
+                            <div class="institutional-icon">
+                                <i class="fas fa-house-damage"></i>
+                            </div>
+                            <div class="institutional-name">BPBD Kabupaten Purbalingga</div>
+                            <div class="institutional-type">Instansi Vertikal</div>
+                            <div class="institutional-description">
+                                Pendidikan mitigasi bencana dan kesiapsiagaan sekolah.
+                            </div>
+                            <a href="#" class="institutional-link" target="_blank">Kunjungi Website</a>
+                        </div>
+                        
+                        <div class="institutional-partner">
+                            <div class="institutional-icon">
+                                <i class="fas fa-landmark"></i>
+                            </div>
+                            <div class="institutional-name">Mal Pelayanan Publik (MPP)</div>
+                            <div class="institutional-type">Pusat Layanan Terpadu</div>
+                            <div class="institutional-description">
+                                Pusat layanan terpadu multi instansi untuk mempermudah perizinan dan administrasi sekolah.
+                            </div>
+                            <a href="https://mpp.purbalinggakab.go.id" class="institutional-link" target="_blank">Kunjungi Website</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section id="feedback" class="section">
+        <div class="container">
+            <h2 class="section-title">Umpan Balik Implementasi</h2>
+            
+            <div class="feedback-tabs">
+                <button class="feedback-tab active" data-tab="guru">Guru</button>
+                <button class="feedback-tab" data-tab="siswa">Siswa</button>
+                <button class="feedback-tab" data-tab="ortu">Orang Tua</button>
+            </div>
+            
+            <div class="feedback-content active" id="guru">
+                <div class="feedback-grid">
+                    <div class="feedback-card">
+                        <div class="feedback-header">
+                            <img src="https://picsum.photos/seed/guru1/100/100.jpg" alt="Bapak Ahmad" class="feedback-avatar">
+                            <div class="feedback-info">
+                                <h4>Bapak Ahmad, S.Kom</h4>
+                                <div class="feedback-role">Guru TJKT</div>
+                            </div>
+                        </div>
+                        <div class="feedback-rating">
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                        </div>
+                        <p class="feedback-text">
+                            "Pembelajaran mendalam telah mengubah cara saya mengajar. Siswa menjadi lebih aktif dan kritis dalam menyelesaikan proyek. Format RPM yang baru sangat membantu dalam merencanakan pembelajaran yang berkesadaran dan bermakna."
+                        </p>
+                        <div class="feedback-date">15 Oktober 2024</div>
+                    </div>
+                    
+                    <div class="feedback-card">
+                        <div class="feedback-header">
+                            <img src="https://picsum.photos/seed/guru2/100/100.jpg" alt="Ibu Siti" class="feedback-avatar">
+                            <div class="feedback-info">
+                                <h4>Ibu Siti, S.Pd</h4>
+                                <div class="feedback-role">Guru Akuntansi</div>
+                            </div>
+                        </div>
+                        <div class="feedback-rating">
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                        </div>
+                        <p class="feedback-text">
+                            "Dengan implementasi pembelajaran mendalam, siswa tidak hanya hafal teori tapi bisa mengaplikasikannya dalam kasus nyata. E-learning platform yang digunakan sangat membantu dalam pembelajaran hybrid."
+                        </p>
+                        <div class="feedback-date">20 Oktober 2024</div>
+                    </div>
+                    
+                    <div class="feedback-card">
+                        <div class="feedback-header">
+                            <img src="https://picsum.photos/seed/guru3/100/100.jpg" alt="Bapak Budi" class="feedback-avatar">
+                            <div class="feedback-info">
+                                <h4>Bapak Budi, M.Pd</h4>
+                                <div class="feedback-role">Guru Pemasaran</div>
+                            </div>
+                        </div>
+                        <div class="feedback-rating">
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="far fa-star star"></i>
+                        </div>
+                        <p class="feedback-text">
+                            "Pelatihan yang diberikan sangat komprehensif. Saya jadi lebih paham bagaimana membuat pembelajaran yang menggembirakan bagi siswa. Kolaborasi antar guru juga semakin baik."
+                        </p>
+                        <div class="feedback-date">25 Oktober 2024</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="feedback-content" id="siswa">
+                <div class="feedback-grid">
+                    <div class="feedback-card">
+                        <div class="feedback-header">
+                            <img src="https://picsum.photos/seed/siswa1/100/100.jpg" alt="Rani" class="feedback-avatar">
+                            <div class="feedback-info">
+                                <h4>Rani Putri</h4>
+                                <div class="feedback-role">Siswa XII TKJ</div>
+                            </div>
+                        </div>
+                        <div class="feedback-rating">
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                        </div>
+                        <p class="feedback-text">
+                            "Pembelajaran jadi lebih seru dan menantang! Kami diajak langsung mengerjakan proyek nyata seperti membangun jaringan komputer. Jurnal reflektif juga membantu saya mengevaluasi pembelajaran sendiri."
+                        </p>
+                        <div class="feedback-date">18 Oktober 2024</div>
+                    </div>
+                    
+                    <div class="feedback-card">
+                        <div class="feedback-header">
+                            <img src="https://picsum.photos/seed/siswa2/100/100.jpg" alt="Budi" class="feedback-avatar">
+                            <div class="feedback-info">
+                                <h4>Budi Santoso</h4>
+                                <div class="feedback-role">Siswa XI RPL</div>
+                            </div>
+                        </div>
+                        <div class="feedback-rating">
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                        </div>
+                        <p class="feedback-text">
+                            "Saya jadi lebih mandiri dalam belajar. Dengan e-learning, saya bisa akses materi kapan saja. Proyek pembuatan aplikasi monitoring sampah sangat bermanfaat untuk masyarakat."
+                        </p>
+                        <div class="feedback-date">22 Oktober 2024</div>
+                    </div>
+                    
+                    <div class="feedback-card">
+                        <div class="feedback-header">
+                            <img src="https://picsum.photos/seed/siswa3/100/100.jpg" alt="Siti" class="feedback-avatar">
+                            <div class="feedback-info">
+                                <h4>Siti Nurhaliza</h4>
+                                <div class="feedback-role">Siswa XII Akuntansi</div>
+                            </div>
+                        </div>
+                        <div class="feedback-rating">
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="far fa-star star"></i>
+                        </div>
+                        <p class="feedback-text">
+                            "Belajar akuntansi jadi lebih mudah dipahami karena langsung dipraktekkan dengan kasus perusahaan sungguhan. Kelompok kerja juga melatih kerjasama tim yang baik."
+                        </p>
+                        <div class="feedback-date">28 Oktober 2024</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="feedback-content" id="ortu">
+                <div class="feedback-grid">
+                    <div class="feedback-card">
+                        <div class="feedback-header">
+                            <img src="https://picsum.photos/seed/ortu1/100/100.jpg" alt="Bapak Ahmad" class="feedback-avatar">
+                            <div class="feedback-info">
+                                <h4>Bapak Ahmad Fauzi</h4>
+                                <div class="feedback-role">Orang Tua Siswa X TKJ</div>
+                            </div>
+                        </div>
+                        <div class="feedback-rating">
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                        </div>
+                        <p class="feedback-text">
+                            "Anak saya jadi lebih termotivasi belajar. Dia sering bercerita tentang proyek-projek yang dikerjakan di sekolah. Saya lihat perkembangan kemandiriannya sangat pesca setelah implementasi pembelajaran mendalam."
+                        </p>
+                        <div class="feedback-date">16 Oktober 2024</div>
+                    </div>
+                    
+                    <div class="feedback-card">
+                        <div class="feedback-header">
+                            <img src="https://picsum.photos/seed/ortu2/100/100.jpg" alt="Ibu Siti" class="feedback-avatar">
+                            <div class="feedback-info">
+                                <h4>Ibu Siti Rahayu</h4>
+                                <div class="feedback-role">Orang Tua Siswa XI Pemasaran</div>
+                            </div>
+                        </div>
+                        <div class="feedback-rating">
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                        </div>
+                        <p class="feedback-text">
+                            "Komunikasi antara sekolah dan orang tua jadi lebih baik. Saya bisa monitoring perkembangan anak melalui e-learning. Anak saya juga jadi lebih kreatif dan inovatif dalam menyelesaikan tugas."
+                        </p>
+                        <div class="feedback-date">24 Oktober 2024</div>
+                    </div>
+                    
+                    <div class="feedback-card">
+                        <div class="feedback-header">
+                            <img src="https://picsum.photos/seed/ortu3/100/100.jpg" alt="Bapak Budi" class="feedback-avatar">
+                            <div class="feedback-info">
+                                <h4>Bapak Budi Santoso</h4>
+                                <div class="feedback-role">Orang Tua Siswa XII Kuliner</div>
+                        </div>
+                        </div>
+                        <div class="feedback-rating">
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="far fa-star star"></i>
+                        </div>
+                        <p class="feedback-text">
+                            "Saya sangat mendukung implementasi pembelajaran mendalam. Anak saya jadi lebih siap menghadapi dunia kerja dengan keterampilan praktik yang didapat. Program makan bergizi gratis juga sangat membantu."
+                        </p>
+                        <div class="feedback-date">30 Oktober 2024</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="feedback-stats">
+                <div class="feedback-stat-card">
+                    <div class="feedback-stat-value">4.8</div>
+                    <div class="feedback-stat-label">Rating Guru (dari 5.0)</div>
+                </div>
+                
+                <div class="feedback-stat-card">
+                    <div class="feedback-stat-value">4.9</div>
+                    <div class="feedback-stat-label">Rating Siswa (dari 5.0)</div>
+                </div>
+                
+                <div class="feedback-stat-card">
+                    <div class="feedback-stat-value">4.7</div>
+                    <div class="feedback-stat-label">Rating Orang Tua (dari 5.0)</div>
+                </div>
+                
+                <div class="feedback-stat-card">
+                    <div class="feedback-stat-value">98%</div>
+                    <div class="feedback-stat-label">Tingkat Kepuasan</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section">
+        <div class="container">
+            <h2 class="section-title">Galeri Aktivitas</h2>
+            
+            <div class="gallery-filters">
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="spiritual">Spiritual</button>
+                <button class="filter-btn" data-filter="akademik">Akademik</button>
+                <button class="filter-btn" data-filter="kesehatan">Kesehatan</button>
+                <button class="filter-btn" data-filter="kolaborasi">Kolaborasi</button>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item" data-category="spiritual">
+                    <span class="gallery-badge">Spiritual</span>
+                    <img src="https://picsum.photos/seed/sambut-pagi/400/300.jpg" alt="Sambut Pagi" class="gallery-img">
+                    <div class="gallery-content">
+                        <h3>Sambut Pagi</h3>
+                        <p>Video proses bersalaman senyum-salam setiap pagi</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="spiritual">
+                    <span class="gallery-badge">Spiritual</span>
+                    <img src="https://picsum.photos/seed/upacara-bendera/400/300.jpg" alt="Upacara Bendera" class="gallery-img">
+                    <div class="gallery-content">
+                        <h3>Upacara Bendera</h3>
+                        <p>Foto pemimpin upacara siswa setiap hari Senin</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="akademik">
+                    <span class="gallery-badge">Akademik</span>
+                    <img src="https://picsum.photos/seed/literasi/400/300.jpg" alt="Literasi" class="gallery-img">
+                    <div class="gallery-content">
+                        <h3>Literasi</h3>
+                        <p>Rekam jejak baca 20 menit/hari Selasa-Kamis</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="kesehatan">
+                    <span class="gallery-badge">Kesehatan</span>
+                    <img src="https://picsum.photos/seed/senam-indonesia/400/300.jpg" alt="Senam Indonesia Hebat" class="gallery-img">
+                    <div class="gallery-content">
+                        <h3>Senam Indonesia Hebat</h3>
+                        <p>Gerakan kolaboratif setiap Selasa-Kamis</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="kolaborasi">
+                    <span class="gallery-badge">Kolaborasi</span>
+                    <img src="https://picsum.photos/seed/jumat-bersih/400/300.jpg" alt="Jumat Bersih/Sehat" class="gallery-img">
+                    <div class="gallery-content">
+                        <h3>Jumat Bersih/Sehat</h3>
+                        <p>Aksi lingkungan hidup setiap Jumat</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="spiritual">
+                    <span class="gallery-badge">Spiritual</span>
+                    <img src="https://picsum.photos/seed/pancasila-live/400/300.jpg" alt="Pancasila Live" class="gallery-img">
+                    <div class="gallery-content">
+                        <h3>Pancasila Live</h3>
+                        <p>Pembacaan bersama pukul 10.00 Senin, Rabu, Kamis</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="spiritual">
+                    <span class="gallery-badge">Spiritual</span>
+                    <img src="https://picsum.photos/seed/indonesia-raya/400/300.jpg" alt="Indonesia Raya" class="gallery-img">
+                    <div class="gallery-content">
+                        <h3>Indonesia Raya</h3>
+                        <p>Paduan suara digital setiap Selasa, Kamis</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="kesehatan">
+                    <span class="gallery-badge">Kesehatan</span>
+                    <img src="https://picsum.photos/seed/makan-bergizi/400/300.jpg" alt="Makan Bergizi Gratis" class="gallery-img">
+                    <div class="gallery-content">
+                        <h3>Makan Bergizi Gratis</h3>
+                        <p>Menu sehat mingguan untuk semua siswa</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="spiritual">
+                    <span class="gallery-badge">Spiritual</span>
+                    <img src="https://picsum.photos/seed/sholat-dhuhur/400/300.jpg" alt="Sholat Dhuhur" class="gallery-img">
+                    <div class="gallery-content">
+                        <h3>Sholat Dhuhur</h3>
+                        <p>Kegiatan spiritual bersama setiap hari</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Kontak &amp; Kolaborasi</h2>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Informasi Kontak</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <strong>Email</strong><br>
+                            kurikulum@smkn1pbg.sch.id
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <strong>WA Center</strong><br>
+                            +62 858 0360 1523
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <strong>Alamat</strong><br>
+                            Jl. Mayjend sungkono, Kp.34 , Kalimanah Purbalingga, Jawa Tengah
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <strong>Jam Operasional</strong><br>
+                            Senin - Jumat: 07.00 - 16.00
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Hubungi Kami</h3>
+                    <p>Ada pertanyaan tentang implementasi kurikulum? Silakan hubungi kami:</p>
+                    
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Nama Lengkap</label>
+                            <input type="text" id="name" name="name" required="">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required="">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subjek</label>
+                            <input type="text" id="subject" name="subject" required="">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Pesan</label>
+                            <textarea id="message" name="message" rows="4" required=""></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Kirim Pesan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Tentang SMKN 1 Purbalingga</h3>
+                <p>Kami mengintegrasikan teknologi, proyek nyata, dan karakter untuk mencetak lulusan siap era industri 5.0</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Link Cepat</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#metrics">Keberhasilan</a></li>
+                    <li><a href="#departments">Jurusan</a></li>
+                    <li><a href="#tools">Perangkat</a></li>
+                    <li><a href="#partners">Mitra</a></li>
+                    <li><a href="#feedback">Umpan Balik</a></li>
+                    <li><a href="#gallery">Galeri</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Kontak</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-map-marker-alt"></i> Jl. Merdeka No. 1, Purbalingga</li>
+                    <li><i class="fas fa-envelope"></i> kurikulum@smkn1pbg.sch.id</li>
+                    <li><i class="fas fa-phone"></i> (0281) 123456</li>
+                    <li><i class="fab fa-whatsapp"></i> +62 812-3456-7890</li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Dapatkan update terbaru tentang implementasi kurikulum kami</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Email Anda" required="">
+                    <button type="submit" class="btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2024 SMK Negeri 1 Purbalingga | "Mencetak Generasi Emas Indonesia"</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // Loading Screen
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Update active nav link
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Active Navigation Link on Scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Animated Counter
+        const counters = document.querySelectorAll('.stat-number');
+        const speed = 200;
+
+        const countUp = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 10);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        // Intersection Observer for Counter Animation
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    countUp();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const heroStats = document.querySelector('.hero-stats');
+        if (heroStats) {
+            observer.observe(heroStats);
+        }
+
+        // Partners Tabs
+        const partnersTabs = document.querySelectorAll('.partners-tab');
+        const partnersContents = document.querySelectorAll('.partners-content');
+
+        partnersTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs and contents
+                partnersTabs.forEach(t => t.classList.remove('active'));
+                partnersContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Show corresponding content
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Feedback Tabs
+        const feedbackTabs = document.querySelectorAll('.feedback-tab');
+        const feedbackContents = document.querySelectorAll('.feedback-content');
+
+        feedbackTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs and contents
+                feedbackTabs.forEach(t => t.classList.remove('active'));
+                feedbackContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Show corresponding content
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Gallery Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Update active button
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 10);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.8)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Here you would normally send the data to a server
+            console.log('Form submitted:', data);
+            
+            // Show success message
+            const successMessage = document.createElement('div');
+            successMessage.className = 'success-message';
+            successMessage.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #4CAF50, #45a049);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+                z-index: 10000;
+                animation: slideIn 0.5s ease-out;
+            `;
+            successMessage.innerHTML = `
+                <i class="fas fa-check-circle"></i> Terima kasih! Pesan Anda telah kami terima.
+            `;
+            
+            document.body.appendChild(successMessage);
+            
+            // Reset form
+            this.reset();
+            
+            // Remove message after 5 seconds
+            setTimeout(() => {
+                successMessage.style.animation = 'slideOut 0.5s ease-out';
+                setTimeout(() => {
+                    document.body.removeChild(successMessage);
+                }, 500);
+            }, 5000);
+        });
+
+        // Newsletter Form
+        document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            
+            // Show success message
+            const successMessage = document.createElement('div');
+            successMessage.className = 'success-message';
+            successMessage.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #4CAF50, #45a049);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+                z-index: 10000;
+                animation: slideIn 0.5s ease-out;
+            `;
+            successMessage.innerHTML = `
+                <i class="fas fa-check-circle"></i> Terima kasih! Anda telah berlangganan newsletter kami.
+            `;
+            
+            document.body.appendChild(successMessage);
+            
+            // Reset form
+            this.reset();
+            
+            // Remove message after 5 seconds
+            setTimeout(() => {
+                successMessage.style.animation = 'slideOut 0.5s ease-out';
+                setTimeout(() => {
+                    document.body.removeChild(successMessage);
+                }, 500);
+            }, 5000);
+        });
+
+        // Scroll to Top Button
+        const scrollTop = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                scrollTop.classList.add('active');
+            } else {
+                scrollTop.classList.remove('active');
+            }
+        });
+
+        scrollTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Charts
+        // Teacher Training Chart
+        const teacherTrainingCtx = document.getElementById('teacherTrainingChart').getContext('2d');
+        new Chart(teacherTrainingCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Sudah Diklat', 'Belum Diklat'],
+                datasets: [{
+                    data: [87, 13],
+                    backgroundColor: [
+                        '#4CAF50',
+                        '#FFC107'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.label + ': ' + context.parsed + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Learning Tools Chart
+        const learningToolsCtx = document.getElementById('learningToolsChart').getContext('2d');
+        new Chart(learningToolsCtx, {
+            type: 'bar',
+            data: {
+                labels: ['RPM', 'Kaldik', 'Jadwal', 'E-Learning', 'Jurnal', 'CP', 'ATP', 'Modul Ajar'],
+                datasets: [{
+                    label: 'Implementasi (%)',
+                    data: [100, 100, 100, 100, 100, 100, 100, 100],
+                    backgroundColor: '#0A2463',
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+        // Add CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+            
+            .gallery-item {
+                transition: all 0.3s ease;
+                opacity: 1;
+                transform: scale(1);
+            }
+            
+            .contact-item {
+                display: flex;
+                align-items: center;
+                margin-bottom: 1.5rem;
+                padding: 1.5rem;
+                background: var(--light-blue);
+                border-radius: 15px;
+                transition: all 0.3s;
+            }
+            
+            .contact-item:hover {
+                transform: translateX(10px);
+                background: linear-gradient(135deg, var(--light-blue), rgba(212, 175, 55, 0.1));
+            }
+            
+            .contact-icon {
+                font-size: 2rem;
+                color: var(--primary-blue);
+                margin-right: 1.5rem;
+                width: 50px;
+                text-align: center;
+            }
+            
+            .form-group {
+                margin-bottom: 2rem;
+            }
+            
+            .form-group label {
+                display: block;
+                margin-bottom: 0.8rem;
+                font-weight: 600;
+                color: var(--primary-blue);
+                font-size: 1.1rem;
+            }
+            
+            .form-group input,
+            .form-group textarea {
+                width: 100%;
+                padding: 1rem;
+                border: 2px solid transparent;
+                border-radius: 10px;
+                font-family: inherit;
+                font-size: 1rem;
+                background: var(--white);
+                transition: all 0.3s;
+            }
+            
+            .form-group input:focus,
+            .form-group textarea:focus {
+                outline: none;
+                border-color: var(--primary-blue);
+                box-shadow: 0 0 0 3px rgba(10, 36, 99, 0.1);
+            }
+            
+            .btn {
+                display: inline-block;
+                background: var(--gradient);
+                color: var(--white);
+                padding: 1rem 2rem;
+                border: none;
+                border-radius: 30px;
+                cursor: pointer;
+                font-weight: 600;
+                font-size: 1.1rem;
+                transition: all 0.3s;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+            
+            .btn:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            }
+            
+            .gallery-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+                gap: 2.5rem;
+                margin-top: 3rem;
+            }
+            
+            .gallery-item {
+                border-radius: 15px;
+                overflow: hidden;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                transition: all 0.4s;
+                background: var(--white);
+                position: relative;
+            }
+            
+            .gallery-item:hover {
+                transform: translateY(-15px);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            }
+            
+            .gallery-img {
+                height: 250px;
+                width: 100%;
+                object-fit: cover;
+                transition: transform 0.5s;
+            }
+            
+            .gallery-item:hover .gallery-img {
+                transform: scale(1.1);
+            }
+            
+            .gallery-content {
+                padding: 2rem;
+            }
+            
+            .gallery-content h3 {
+                color: var(--primary-blue);
+                margin-bottom: 1rem;
+                font-size: 1.5rem;
+            }
+            
+            .gallery-content p {
+                color: var(--text-dark);
+            }
+            
+            .gallery-badge {
+                position: absolute;
+                top: 15px;
+                right: 15px;
+                background: var(--gradient);
+                color: var(--white);
+                padding: 0.5rem 1rem;
+                border-radius: 20px;
+                font-size: 0.9rem;
+                font-weight: 600;
+            }
+            
+            .contact-container {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+                gap: 3rem;
+                margin-top: 4rem;
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Intersection Observer for Animations
+        const animatedElements = document.querySelectorAll('.metric-card, .department-card, .tool-card, .partner-card, .institutional-partner, .feedback-card, .gallery-item');
+        
+        const elementObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        });
+
+        animatedElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            elementObserver.observe(el);
+        });
+
+        // Parallax Effect for Hero Section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.hero-video');
+            if (parallax) {
+                parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+
+</body></html>
